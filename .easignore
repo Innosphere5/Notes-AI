@@ -1,0 +1,29 @@
+# Include everything ignored by git
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+*.pem
+.env
+.env.*
+*.tsbuildinfo
+/ios
+/android
+
+# Exclude backend service and local docs from mobile APK EAS archive
+backend/
+AGENTS.md
+*.pdf

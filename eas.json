@@ -14,7 +14,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://notes-ai-backend-8onm.vercel.app/"
+        "EXPO_PUBLIC_API_URL": "https://notes-ai-backend.vercel.app/"
       }
     },
     "production": {
@@ -23,7 +23,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://notes-ai-backend-8onm.vercel.app/"
+        "EXPO_PUBLIC_API_URL": "https://notes-ai-backend.vercel.app/"
       }
     }
   }
