@@ -37,6 +37,14 @@
         {
           "photosPermission": "Allow Notes AI to access your photos to import textbook pages."
         }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
       ]
     ]
   }
