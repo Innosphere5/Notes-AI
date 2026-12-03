@@ -65,6 +65,27 @@ export default function LibraryScreen({ navigation }) {
     });
   };
 
+  const confirmDeleteNote = (note) => {
+    Alert.alert(
+      'Delete Note',
+      `Permanently delete "${note.title}" from your Library?`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: () =>
+            void deleteNoteById(note.id).catch((err) =>
+              Alert.alert(
+                'Delete Failed',
+                err?.message || 'Unable to delete note right now.'
+              )
+            ),
+        },
+      ]
+    );
+  };
+
   const handleLongPressNote = (note) => {
     Alert.alert(note.title, 'Choose an action', [
       {
@@ -89,7 +110,7 @@ export default function LibraryScreen({ navigation }) {
       {
         text: 'Delete Note',
         style: 'destructive',
-        onPress: () => void deleteNoteById(note.id),
+        onPress: () => confirmDeleteNote(note),
       },
       { text: 'Cancel', style: 'cancel' },
     ]);
@@ -213,9 +234,23 @@ export default function LibraryScreen({ navigation }) {
                 />
 
                 <View style={styles.noteBody}>
-                  <Text style={styles.noteTitle} numberOfLines={1}>
-                    {note.title}
-                  </Text>
+                  <View style={styles.noteTitleRow}>
+                    <Text style={styles.noteTitle} numberOfLines={1}>
+                      {note.title}
+                    </Text>
+                    <TouchableOpacity
+                      accessibilityLabel={`Delete ${note.title}`}
+                      onPress={() => confirmDeleteNote(note)}
+                      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                      style={styles.deleteIconBtn}
+                    >
+                      <MaterialIcons
+                        name="delete-outline"
+                        size={18}
+                        color={COLORS.error}
+                      />
+                    </TouchableOpacity>
+                  </View>
                   <Text style={styles.noteSubtitle} numberOfLines={1}>
                     {note.subtitle}
                   </Text>
@@ -465,6 +500,20 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.bold,
     fontSize: 12,
     color: COLORS.primaryContainer,
+  },
+  noteTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  deleteIconBtn: {
+    width: 30,
+    height: 30,
+    borderRadius: RADII.full,
+    backgroundColor: 'rgba(186, 26, 26, 0.08)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   statusTagText: {
     ...TYPOGRAPHY.caption,

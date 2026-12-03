@@ -40,7 +40,7 @@ export default function HomeScreen({ navigation }) {
 
   const [refreshing, setRefreshing] = useState(false);
 
-  const recentThree = savedNotes.slice(0, 3);
+  const recentOne = savedNotes.slice(0, 1);
 
   const handleTakePhotos = () => {
     clearCapturedBatch();
@@ -92,6 +92,27 @@ export default function HomeScreen({ navigation }) {
     });
   };
 
+  const confirmDeleteNote = (note) => {
+    Alert.alert(
+      'Delete Note',
+      `Permanently delete "${note.title}"?`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: () =>
+            void deleteNoteById(note.id).catch((err) =>
+              Alert.alert(
+                'Delete Failed',
+                err?.message || 'Unable to delete note right now.'
+              )
+            ),
+        },
+      ]
+    );
+  };
+
   const handleNoteOptions = (note) => {
     Alert.alert(
       note.title,
@@ -112,7 +133,7 @@ export default function HomeScreen({ navigation }) {
         {
           text: 'Delete Note',
           style: 'destructive',
-          onPress: () => void deleteNoteById(note.id),
+          onPress: () => confirmDeleteNote(note),
         },
         { text: 'Close', style: 'cancel' },
       ]
@@ -284,7 +305,7 @@ export default function HomeScreen({ navigation }) {
           </View>
         )}
 
-        {/* Recent Notes Section (Real Supabase Notes Only) */}
+        {/* Recent Note Section (Show Only 1 Most Recent Note on Dashboard) */}
         <View style={styles.sectionBlock}>
           <View style={styles.sectionHeader}>
             <View style={styles.sectionTitleLeft}>
@@ -293,7 +314,7 @@ export default function HomeScreen({ navigation }) {
                 size={18}
                 color={COLORS.primaryContainer}
               />
-              <Text style={styles.sectionTitleText}>RECENT NOTES</Text>
+              <Text style={styles.sectionTitleText}>RECENT NOTE</Text>
             </View>
 
             <TouchableOpacity
@@ -311,7 +332,7 @@ export default function HomeScreen({ navigation }) {
               <ActivityIndicator size="small" color={COLORS.primaryContainer} />
               <Text style={styles.emptySubtitle}>Loading your notes...</Text>
             </View>
-          ) : recentThree.length === 0 ? (
+          ) : recentOne.length === 0 ? (
             <View style={[styles.emptyCard, SHADOWS.card]}>
               <MaterialIcons
                 name="auto-stories"
@@ -326,7 +347,7 @@ export default function HomeScreen({ navigation }) {
             </View>
           ) : (
             <View style={styles.notesList}>
-              {recentThree.map((note) => (
+              {recentOne.map((note) => (
                 <TouchableOpacity
                   key={note.id}
                   activeOpacity={0.9}

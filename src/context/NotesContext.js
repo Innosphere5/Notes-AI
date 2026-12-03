@@ -547,9 +547,32 @@ export function NotesProvider({ children }) {
   };
 
   const deleteNoteById = async (noteId) => {
+    const previous = savedNotes;
     setSavedNotes((prev) => prev.filter((n) => n.id !== noteId));
-    await apiClient.deleteNote(noteId);
-    void refreshLibrary();
+    if (
+      processingState.noteId === noteId ||
+      processingState.resultNote?.id === noteId
+    ) {
+      stopPolling();
+      setProcessingState({
+        active: false,
+        noteId: null,
+        status: null,
+        stage: 'preparing',
+        current: 0,
+        total: 0,
+        error: null,
+        resultNote: null,
+      });
+    }
+    try {
+      await apiClient.deleteNote(noteId);
+      void refreshLibrary();
+    } catch (err) {
+      setSavedNotes(previous);
+      void refreshLibrary();
+      throw err;
+    }
   };
 
   const clearDeviceData = async () => {
